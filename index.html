@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>痛风探究</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({ startOnLoad: true });
+</script>
+<style>
+  body {
+    font-family: "Microsoft Yahei", sans-serif;
+    margin: 0;
+    background: linear-gradient(180deg, #fafafa 0%, #f0f0f0 100%);
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0 20px 0;
+    min-height: 100vh;
+  }
+  h1 {
+    position: relative;
+    font-size: 1.5rem;
+    text-align: center;
+    margin: 0 0 40px 0;
+    padding: 10px 0;
+    color: #222;
+    z-index: 1;
+  }
+  h1::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 180vw;
+    height: 100%;
+    background-color: #f3f4f6;
+    z-index: -1;
+  }
+  h1::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    height: 3px;
+    background-color: #0b5ed7;
+    border-radius: 1px;
+    z-index: 0;
+  }
+  .mermaid {
+    max-width: 960px;
+    width: 100%;
+    padding: 0 20px;
+  }
+  .mermaid svg {
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+  <h1>痛风探究</h1>
+  <div class="mermaid">
+flowchart TD
+  A[高嘌呤饮食 / 嘌呤代谢旺盛] --> B[尿酸生成↑]
+  C[内源性嘌呤代谢增强<br/>（如细胞代谢加快、肿瘤等）] --> B
+
+  D[肾功能减退 / 肾排泄尿酸能力下降] --> E[尿酸排泄↓]
+
+  B & E --> F[血尿酸水平升高（高尿酸血症）]
+
+  G[血尿酸过饱和] --> H[尿酸盐结晶析出]
+  H --> I[沉积在关节、软组织、肾脏等部位]
+
+  I --> J[引发急性炎症反应]
+  J --> K[剧烈关节疼痛 / 红肿热痛<br/>（典型如第一跖趾关节）]
+  K --> L[痛风急性发作]
+
+  I --> M[慢性尿酸盐沉积]
+  M --> N[形成痛风石]
+  N --> O[关节变形 / 慢性疼痛 / 功能障碍]
+
+  I --> P[肾脏尿酸盐沉积]
+  P --> Q[肾结石 / 慢性肾功能损害]
+
+  R[肥胖 / 饮酒 / 果糖摄入过多] --> B
+  R --> E
+  S[慢性低度炎症状态] --> J
+  S --> T[加重发作频率与严重程度]
+
+  F --> U[无症状高尿酸血症]
+  U -->|持续高尿酸 + 晶体沉积| L
+  U -->|长期未控制| M
+  U -->|尿酸肾病| Q
+
+  classDef sideNote fill:#fff0c2,stroke:#f0c040,stroke-width:1px;
+  %% 可给某些节点加上 sideNote 类以加备注，例如：K:::sideNote
+  %% 示例（如需注释某个节点，取消下面一行的注释并修改）:
+  %% K:::sideNote
+  %% note for K: 典型首发部位：第一跖趾关节
+  </div>
+</body>
+</html>
